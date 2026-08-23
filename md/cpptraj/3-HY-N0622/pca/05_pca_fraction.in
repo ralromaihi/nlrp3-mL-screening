@@ -1,0 +1,3 @@
+readdata 3-HY-N0622-evecs.dat name COVAR
+modes eigenval out 3-HY-N0622_fraction.dat name COVAR beg 1 end 10000
+quit

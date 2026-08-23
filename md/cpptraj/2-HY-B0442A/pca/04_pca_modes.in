@@ -1,0 +1,11 @@
+readdata 2-HY-B0442A-evecs.dat name Evecs
+
+parm /Data2/wiky/NLRP3-MD/2-HY-B0442A/complex.parm7
+parmstrip !(:1-550&!@H=)
+parmwrite out 2-HY-B0442A-modes.parm7
+
+runanalysis modes name Evecs trajout 2-HY-B0442A-mode1.nc pcmin -100 pcmax 100 \
+  tmode 1 trajoutmask :1-550&!@H= trajoutfmt netcdf
+
+run
+quit

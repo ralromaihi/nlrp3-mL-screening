@@ -1,0 +1,7 @@
+parm /Data2/wiky/NLRP3-MD/2-HY-B0442A/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/2-HY-B0442A/cMD-Prod_centered.nc 1 last 1
+
+radgyr :1-550&!(@H=) out 2-HY-B0442A_RoG.dat mass nomax
+
+run
+quit

@@ -1,0 +1,27 @@
+parm /Data2/wiky/NLRP3-MD/7ALV/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/7ALV/cMD-Prod_centered.nc 1 last 1
+
+rms first :1-550&!@H=
+average crdset 7ALV-average
+createcrd 7ALV-trajectories
+run
+
+crdaction 7ALV-trajectories rms ref 7ALV-average :1-550&!@H=
+crdaction 7ALV-trajectories matrix covar name 7ALV-covar :1-550&!@H=
+
+runanalysis diagmatrix 7ALV-covar out 7ALV-evecs.dat vecs 10 name myEvecs \
+  nmwiz nmwizvecs 10 nmwizfile 7ALV.nmd nmwizmask :1-550&!@H=
+
+crdaction 7ALV-trajectories projection Mode modes myEvecs out 7ALV_projection.txt beg 1 end 3 :1-550&!@H= crdframes 1,last
+
+hist Mode:1 bins 100 out 7ALV-hist.agr norm name Mode-1
+hist Mode:2 bins 100 out 7ALV-hist.agr norm name Mode-2
+hist Mode:3 bins 100 out 7ALV-hist.agr norm name Mode-3
+
+hist Mode:1 Mode:2 bins 100 out 7ALV_hists_1-2.gnu name PC12 free 300
+hist Mode:1 Mode:3 bins 100 out 7ALV_hists_1-3.gnu name PC13 free 300
+hist Mode:2 Mode:3 bins 100 out 7ALV_hists_2-3.gnu name PC23 free 300
+
+run
+clear all
+quit

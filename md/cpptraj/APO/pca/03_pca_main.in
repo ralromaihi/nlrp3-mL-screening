@@ -1,0 +1,27 @@
+parm /Data2/wiky/NLRP3-MD/APO/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/APO/cMD-Prod_centered.nc 1 last 1
+
+rms first :1-550&!@H=
+average crdset APO-average
+createcrd APO-trajectories
+run
+
+crdaction APO-trajectories rms ref APO-average :1-550&!@H=
+crdaction APO-trajectories matrix covar name APO-covar :1-550&!@H=
+
+runanalysis diagmatrix APO-covar out APO-evecs.dat vecs 10 name myEvecs \
+  nmwiz nmwizvecs 10 nmwizfile APO.nmd nmwizmask :1-550&!@H=
+
+crdaction APO-trajectories projection Mode modes myEvecs out APO_projection.txt beg 1 end 3 :1-550&!@H= crdframes 1,last
+
+hist Mode:1 bins 100 out APO-hist.agr norm name Mode-1
+hist Mode:2 bins 100 out APO-hist.agr norm name Mode-2
+hist Mode:3 bins 100 out APO-hist.agr norm name Mode-3
+
+hist Mode:1 Mode:2 bins 100 out APO_hists_1-2.gnu name PC12 free 300
+hist Mode:1 Mode:3 bins 100 out APO_hists_1-3.gnu name PC13 free 300
+hist Mode:2 Mode:3 bins 100 out APO_hists_2-3.gnu name PC23 free 300
+
+run
+clear all
+quit

@@ -1,0 +1,7 @@
+parm /Data2/wiky/NLRP3-MD/3-HY-N0622/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/3-HY-N0622/cMD-Prod_centered.nc 1 last 1
+
+radgyr :1-550&!(@H=) out 3-HY-N0622_RoG.dat mass nomax
+
+run
+quit

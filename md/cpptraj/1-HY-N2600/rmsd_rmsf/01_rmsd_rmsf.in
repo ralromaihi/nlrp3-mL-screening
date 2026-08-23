@@ -1,0 +1,13 @@
+parm /Data2/wiky/NLRP3-MD/1-HY-N2600/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/1-HY-N2600/cMD-Prod_centered.nc 1 last 1
+autoimage
+
+rms first @CA
+rms first mass out 1-HY-N2600_Calpha_RMSD.dat @CA
+rms first mass out 1-HY-N2600_Backbone_RMSD.dat @CA,C,N
+
+atomicfluct out 1-HY-N2600_RMSF.dat @C,CA,N byres
+atomicfluct out 1-HY-N2600_Bfactor.dat @C,CA,N byres bfactor
+
+run
+quit

@@ -1,0 +1,10 @@
+parm /Data2/wiky/NLRP3-MD/3-HY-N0622/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/3-HY-N0622/cMD-Prod_centered.nc 1 last 1
+
+reference /Data2/wiky/NLRP3-MD/3-HY-N0622/cMD-Prod_centered.nc 1 [firstframe]
+rms reference @CA,C,N
+
+rmsd lig_rmsd :551&!@H= first out 3-HY-N0622_lig_rmsd.dat nofit
+
+run
+quit

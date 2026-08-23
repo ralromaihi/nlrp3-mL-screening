@@ -1,0 +1,27 @@
+parm /Data2/wiky/NLRP3-MD/4-HY-N2299/complex.parm7
+trajin /Data2/wiky/NLRP3-MD/4-HY-N2299/cMD-Prod_centered.nc 1 last 1
+
+rms first :1-550&!@H=
+average crdset 4-HY-N2299-average
+createcrd 4-HY-N2299-trajectories
+run
+
+crdaction 4-HY-N2299-trajectories rms ref 4-HY-N2299-average :1-550&!@H=
+crdaction 4-HY-N2299-trajectories matrix covar name 4-HY-N2299-covar :1-550&!@H=
+
+runanalysis diagmatrix 4-HY-N2299-covar out 4-HY-N2299-evecs.dat vecs 10 name myEvecs \
+  nmwiz nmwizvecs 10 nmwizfile 4-HY-N2299.nmd nmwizmask :1-550&!@H=
+
+crdaction 4-HY-N2299-trajectories projection Mode modes myEvecs out 4-HY-N2299_projection.txt beg 1 end 3 :1-550&!@H= crdframes 1,last
+
+hist Mode:1 bins 100 out 4-HY-N2299-hist.agr norm name Mode-1
+hist Mode:2 bins 100 out 4-HY-N2299-hist.agr norm name Mode-2
+hist Mode:3 bins 100 out 4-HY-N2299-hist.agr norm name Mode-3
+
+hist Mode:1 Mode:2 bins 100 out 4-HY-N2299_hists_1-2.gnu name PC12 free 300
+hist Mode:1 Mode:3 bins 100 out 4-HY-N2299_hists_1-3.gnu name PC13 free 300
+hist Mode:2 Mode:3 bins 100 out 4-HY-N2299_hists_2-3.gnu name PC23 free 300
+
+run
+clear all
+quit

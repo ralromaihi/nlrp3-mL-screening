@@ -1,0 +1,3 @@
+readdata 7ALV-evecs.dat name COVAR
+modes eigenval out 7ALV_fraction.dat name COVAR beg 1 end 10000
+quit

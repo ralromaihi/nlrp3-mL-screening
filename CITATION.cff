@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "Consensus machine learning, docking and dynamics for NLRP3 inhibitor discovery"
+abstract: >-
+  Analysis pipeline for consensus machine-learning virtual screening of a
+  natural-product library against NLRP3, with applicability-domain analysis,
+  molecular docking and 500 ns molecular-dynamics simulations.
+type: software
+authors:
+  - given-names: FIRSTNAME
+    family-names: LASTNAME
+    affiliation: AFFILIATION
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - NLRP3 inflammasome
+  - virtual screening
+  - applicability domain
+  - machine learning
+  - molecular docking
+  - molecular dynamics
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Consensus machine learning, docking and dynamics prioritise Morus natural
+    products as NLRP3 inhibitor candidates in atherosclerosis
+  authors:
+    - given-names: FIRSTNAME
+      family-names: LASTNAME
+  journal: JOURNAL
+  year: 2026
+  doi: 10.0000/XXXXXX
